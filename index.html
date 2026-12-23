@@ -7,39 +7,23 @@
 <title>FRAME — Anime Archive</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
-
-:root {
-  --bg:#101110;
-  --panel:#191b18;
-  --panel2:#22241f;
-  --line:#30332d;
-  --text:#eeeee6;
-  --muted:#92958a;
-  --accent:#c5d69a;
-  --serif:'Playfair Display',serif;
-  --sans:'DM Sans',sans-serif;
-}
+:root{--bg:#101110;--panel:#191b18;--panel2:#22241f;--line:#30332d;--text:#eeeee6;--muted:#92958a;--accent:#c5d69a;--serif:'Playfair Display',serif;--sans:'DM Sans',sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans)}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .topbar{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#101110ed;backdrop-filter:blur(14px);z-index:20}
-.logo{font-weight:800;font-size:23px;letter-spacing:3px}
-.logo span{color:var(--accent)}
+.logo{font-weight:800;font-size:23px;letter-spacing:3px}.logo span{color:var(--accent)}
 .top-note{font-size:10px;letter-spacing:2px;color:var(--muted)}
 .wrap{max-width:1250px;margin:auto;padding:0 5%}
 .nav{display:flex;gap:27px;overflow-x:auto;padding:17px 0;border-bottom:1px solid var(--line)}
 .nav button{border:0;background:none;color:var(--muted);font-size:12px;padding:3px 0;white-space:nowrap}
 .nav button.active{color:var(--accent);border-bottom:1px solid var(--accent)}
-.page{padding:27px 0 70px}
-.hidden{display:none!important}
+.page{padding:27px 0 70px}.hidden{display:none!important}
 .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
-h1,h2,h3,p{margin-top:0}
-h1,h2{font-family:var(--serif);font-weight:500}
+h1,h2,h3,p{margin-top:0}h1,h2{font-family:var(--serif);font-weight:500}
 h1{font-size:clamp(38px,6vw,65px);line-height:1.08;margin:12px 0}
-h2{font-size:27px;margin-bottom:12px}
-.muted{color:var(--muted)}
-.small{font-size:11px}
+h2{font-size:27px;margin-bottom:12px}.muted{color:var(--muted)}.small{font-size:11px}
 .hero{height:370px;position:relative;overflow:hidden;border-radius:3px;background:linear-gradient(90deg,#101110 0%,#101110dd 38%,transparent 100%),linear-gradient(0deg,#101110aa,transparent),url('https://s4.anilist.co/file/anilistcdn/media/anime/banner/1535-7W6H0pXk7m8E.jpg') center/cover}
 .hero-content{position:absolute;left:6%;bottom:12%;max-width:440px}
 .hero p{font-size:12px;line-height:1.8;color:#d1d2c9;max-width:350px}
@@ -51,62 +35,44 @@ h2{font-size:27px;margin-bottom:12px}
 .shelf{display:grid;grid-auto-flow:column;grid-auto-columns:145px;gap:14px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
 .poster{aspect-ratio:2/3;background:var(--panel2);overflow:hidden;border-radius:3px}
 .poster img{width:100%;height:100%;object-fit:cover;display:block}
-.anime-card{min-width:0;cursor:pointer}
-.anime-title{font-size:12px;font-weight:600;line-height:1.5;margin-top:8px}
+.anime-card{min-width:0;cursor:pointer}.anime-title{font-size:12px;font-weight:600;line-height:1.5;margin-top:8px}
 .anime-meta{font-size:10px;color:var(--muted);margin-top:4px}
 .searchbar{display:flex;gap:9px;margin:22px 0}
 input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:12px;outline:none;min-width:0}
 .searchbar input{flex:1}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.result{cursor:pointer;min-width:0}
-.result img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--panel2)}
-.result strong{display:block;font-size:12px;margin-top:8px}
-.result small{font-size:10px;color:var(--muted)}
+.result{cursor:pointer;min-width:0}.result img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--panel2)}
+.result strong{display:block;font-size:12px;margin-top:8px}.result small{font-size:10px;color:var(--muted)}
 .filters{display:flex;gap:8px;overflow-x:auto;margin:20px 0}
 .filters button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 12px;font-size:10px}
 .filters button.active{color:var(--accent);border-color:var(--accent)}
 .collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .entry{display:flex;gap:12px;padding:11px;background:var(--panel);border:1px solid var(--line);min-width:0}
 .entry img{width:70px;height:100px;object-fit:cover;background:var(--panel2)}
-.entry-info{flex:1;min-width:0}
-.entry-info strong{font-size:12px;display:block;margin:4px 0}
+.entry-info{flex:1;min-width:0}.entry-info strong{font-size:12px;display:block;margin:4px 0}
 .entry-info small{display:block;font-size:10px;color:var(--muted);margin:5px 0}
-.progress{height:3px;background:var(--line);margin:9px 0}
-.progress span{display:block;height:100%;background:var(--accent)}
+.progress{height:3px;background:var(--line);margin:9px 0}.progress span{display:block;height:100%;background:var(--accent)}
 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .actions button{font-size:10px;padding:7px 9px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
 .actions .add-episode{color:var(--accent);border-color:#596448}
 .rating{color:var(--accent)!important}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
 .stat{padding:18px;background:var(--panel);border:1px solid var(--line)}
-.stat strong{font:30px var(--serif);display:block}
-.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}
-.bar-row{margin:14px 0}
-.bar-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}
-.bar{height:5px;background:var(--line)}
-.bar span{display:block;height:100%;background:var(--accent)}
+.stat strong{font:30px var(--serif);display:block}.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}
+.bar-row{margin:14px 0}.bar-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}
+.bar{height:5px;background:var(--line)}.bar span{display:block;height:100%;background:var(--accent)}
 .empty{padding:35px 15px;text-align:center;color:var(--muted);background:var(--panel);font-size:12px}
 .modal-backdrop{position:fixed;inset:0;background:#000b;z-index:50;display:flex;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
 .modal{width:min(480px,100%);max-height:92vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);padding:23px}
-.modal h2{margin-bottom:7px}
-.field{margin:15px 0}
+.modal h2{margin-bottom:7px}.field{margin:15px 0}
 .field label{display:block;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:7px}
 .field input,.field select{width:100%}
 .two-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.modal-actions button{flex:1}
-.modal-close{float:right;border:0;background:none;color:var(--muted);font-size:20px}
+.modal-actions button{flex:1}.modal-close{float:right;border:0;background:none;color:var(--muted);font-size:20px}
 .delete-area{border-top:1px solid var(--line);margin-top:22px;padding-top:15px}
-.rating-big{font:42px var(--serif);color:var(--accent);text-align:center;margin:16px}
 @media(min-width:800px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:600px){
- .hero{height:330px}
- .hero-content{left:6%;right:6%;bottom:9%}
- .collection-grid{grid-template-columns:1fr}
- .stats-grid{grid-template-columns:repeat(2,1fr)}
- .top-note{display:none}
- .shelf{grid-auto-columns:125px}
-}
+@media(max-width:600px){.hero{height:330px}.hero-content{left:6%;right:6%;bottom:9%}.collection-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.top-note{display:none}.shelf{grid-auto-columns:125px}}
 </style>
 </head>
 <body>
@@ -114,7 +80,6 @@ input,select{background:var(--panel);color:var(--text);border:1px solid var(--li
   <div class="logo">FR<span>A</span>ME</div>
   <div class="top-note">YOUR PERSONAL ANIME ARCHIVE</div>
 </header>
-
 <div class="wrap">
 <nav class="nav">
   <button class="active" data-page="home">Home</button>
@@ -122,7 +87,6 @@ input,select{background:var(--panel);color:var(--text);border:1px solid var(--li
   <button data-page="discover">Discover</button>
   <button data-page="stats">Statistics</button>
 </nav>
-
 <main>
 <section id="home" class="page">
   <div class="hero">
@@ -133,57 +97,35 @@ input,select{background:var(--panel);color:var(--text);border:1px solid var(--li
       <button class="primary" data-go="discover">EXPLORE ANIME</button>
     </div>
   </div>
-  <div id="homeShelves">
-    <div class="section-head"><h2>Trending now</h2></div><div class="shelf"><span class="muted small">Loading anime…</span></div>
-  </div>
+  <div id="homeShelves"><div class="section-head"><h2>Trending now</h2></div><div class="shelf"><span class="muted small">Loading anime…</span></div></div>
 </section>
-
 <section id="collection" class="page hidden">
-  <div class="eyebrow">Your library</div>
-  <h1>My Collection</h1>
+  <div class="eyebrow">Your library</div><h1>My Collection</h1>
   <p class="muted small">Your watched seasons, progress and ratings.</p>
   <button class="primary" id="manualAdd">+ ADD ANIME</button>
   <div class="filters" id="collectionFilters">
-    <button class="active" data-filter="All">All</button>
-    <button data-filter="Watching">Watching</button>
-    <button data-filter="Completed">Completed</button>
-    <button data-filter="Planning">Planning</button>
-    <button data-filter="Paused">Paused</button>
-    <button data-filter="Dropped">Dropped</button>
+    <button class="active" data-filter="All">All</button><button data-filter="Watching">Watching</button><button data-filter="Completed">Completed</button><button data-filter="Planning">Planning</button><button data-filter="Paused">Paused</button><button data-filter="Dropped">Dropped</button>
   </div>
   <div id="collectionList" class="collection-grid"></div>
 </section>
-
 <section id="discover" class="page hidden">
-  <div class="eyebrow">Explore the catalogue</div>
-  <h1>Discover</h1>
+  <div class="eyebrow">Explore the catalogue</div><h1>Discover</h1>
   <p class="muted small">Search for anime and add individual seasons to your collection.</p>
-  <div class="searchbar">
-    <input id="searchInput" placeholder="Search anime…">
-    <button class="primary" id="searchButton">SEARCH</button>
-  </div>
+  <div class="searchbar"><input id="searchInput" placeholder="Search anime…"><button class="primary" id="searchButton">SEARCH</button></div>
   <div id="discoverResults" class="grid"></div>
-  <div class="section-head"><h2>Popular picks</h2></div>
-  <div id="discoverPopular" class="grid"></div>
+  <div class="section-head"><h2>Popular picks</h2></div><div id="discoverPopular" class="grid"></div>
 </section>
-
 <section id="stats" class="page hidden">
-  <div class="eyebrow">Your viewing history</div>
-  <h1>Statistics</h1>
-  <div id="statsContent"></div>
+  <div class="eyebrow">Your viewing history</div><h1>Statistics</h1><div id="statsContent"></div>
 </section>
 </main>
 </div>
-
 <div id="modalRoot"></div>
-
 <script>
 const API='https://graphql.anilist.co';
 const KEY='frameCollection';
 let collection=loadCollection();
 let currentFilter='All';
-let currentAnime=null;
-let searchTimer=null;
 
 function loadCollection(){
   try{
@@ -196,36 +138,20 @@ function normalise(a){
   let watched=Math.max(0,Number(a.watchedEpisodes??a.watched??0)||0);
   if(total)watched=Math.min(watched,total);
   const rating=a.rating===''||a.rating==null?null:Number(a.rating);
-  return {
-    ...a,
-    id:a.id??('local-'+Date.now()+Math.random()),
-    anilistId:a.anilistId??(typeof a.id==='number'?a.id:null),
-    title:typeof a.title==='string'?a.title:(a.title?.english||a.title?.romaji||'Untitled'),
-    cover:a.cover||a.coverImage?.large||a.image||'',
-    totalEpisodes:total,
-    watchedEpisodes:watched,
-    episodeLength:Number(a.episodeLength)||24,
-    rating:Number.isFinite(rating)?Math.max(0,Math.min(10,rating)):null,
-    status:a.status||'Planning',
-    completedCycles:Math.max(0,Number(a.completedCycles??(a.status==='Completed'?1:0))||0),
-    completionPrompted:Boolean(a.completionPrompted)
-  };
+  return {...a,id:a.id??('local-'+Date.now()+Math.random()),anilistId:a.anilistId??(typeof a.id==='number'?a.id:null),title:typeof a.title==='string'?a.title:(a.title?.english||a.title?.romaji||'Untitled'),cover:a.cover||a.coverImage?.large||a.image||'',totalEpisodes:total,watchedEpisodes:watched,episodeLength:Number(a.episodeLength)||0,rating:Number.isFinite(rating)?Math.max(0,Math.min(10,rating)):null,status:a.status||'Planning',completedCycles:Math.max(0,Number(a.completedCycles??(a.status==='Completed'?1:0))||0),completionPrompted:Boolean(a.completionPrompted)};
 }
 function save(){
   localStorage.setItem(KEY,JSON.stringify(collection));
-  renderCollection();
-  renderStats();
+  renderCollection();renderStats();
 }
-function esc(s){
-  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function titleOf(a){return a?.title?.english||a?.title?.romaji||a?.title||'Untitled'}
 function imageOf(a){return a?.coverImage?.large||a?.coverImage?.extraLarge||a?.cover||''}
 function ratingText(n){return n===null||n===undefined||n===''?'Not rated':Number(n).toFixed(1)+'/10'}
 function total(a){return Math.max(0,Number(a.totalEpisodes)||0)}
 function watched(a){return Math.min(total(a)||Infinity,Math.max(0,Number(a.watchedEpisodes)||0))}
 function minutes(a){
-  const length=Number(a.episodeLength)||24;
+  const length=Number(a.episodeLength)||0;
   const completed=Math.max(0,Number(a.completedCycles)||0);
   const current=a.status==='Completed'?0:watched(a);
   return (completed*(total(a)||0)+current)*length;
@@ -244,33 +170,16 @@ async function loadHome(){
   const query=`query{trending:Page(perPage:18){media(type:ANIME,sort:TRENDING_DESC){${mediaFields}}} popular:Page(perPage:18){media(type:ANIME,sort:POPULARITY_DESC){${mediaFields}}} top:Page(perPage:18){media(type:ANIME,sort:SCORE_DESC){${mediaFields}}} airing:Page(perPage:18){media(type:ANIME,status:RELEASING,sort:POPULARITY_DESC){${mediaFields}}}}`;
   try{
     const d=await api(query);
-    const shelves=[
-      ['Trending now',d.trending.media],
-      ['Popular anime',d.popular.media],
-      ['Highly rated',d.top.media],
-      ['Currently airing',d.airing.media]
-    ];
-    document.getElementById('homeShelves').innerHTML=shelves.map(([name,items])=>
-      `<div class="section-head"><h2>${name}</h2></div><div class="shelf">${items.filter(x=>x.coverImage?.large).map(cardHTML).join('')}</div>`
-    ).join('');
+    const shelves=[['Trending now',d.trending.media],['Popular anime',d.popular.media],['Highly rated',d.top.media],['Currently airing',d.airing.media]];
+    document.getElementById('homeShelves').innerHTML=shelves.map(([name,items])=>`<div class="section-head"><h2>${name}</h2></div><div class="shelf">${items.filter(x=>x.coverImage?.large).map(cardHTML).join('')}</div>`).join('');
     document.getElementById('discoverPopular').innerHTML=d.popular.media.slice(0,12).map(resultHTML).join('');
-  }catch(e){
-    document.getElementById('homeShelves').innerHTML='<div class="empty">Anime catalogue could not load. Check your connection and refresh the page.</div>';
-  }
+  }catch(e){document.getElementById('homeShelves').innerHTML='<div class="empty">Anime catalogue could not load. Check your connection and refresh the page.</div>'}
 }
 function cardHTML(a){
-  return `<div class="anime-card" data-api-id="${a.id}">
-    <div class="poster"><img loading="lazy" src="${esc(imageOf(a))}" alt=""></div>
-    <div class="anime-title">${esc(titleOf(a))}</div>
-    <div class="anime-meta">${a.averageScore?ratingText(a.averageScore/10):'Anime'} · ${a.seasonYear||''}</div>
-  </div>`;
+  return `<div class="anime-card" data-api-id="${a.id}"><div class="poster"><img loading="lazy" src="${esc(imageOf(a))}" alt=""></div><div class="anime-title">${esc(titleOf(a))}</div><div class="anime-meta">${a.averageScore?ratingText(a.averageScore/10):'Anime'} · ${a.seasonYear||''}</div></div>`;
 }
 function resultHTML(a){
-  return `<div class="result" data-api-id="${a.id}">
-    <img loading="lazy" src="${esc(imageOf(a))}" alt="">
-    <strong>${esc(titleOf(a))}</strong>
-    <small>${a.episodes||'?'} episodes · ${a.averageScore?ratingText(a.averageScore/10):'Not rated'}</small>
-  </div>`;
+  return `<div class="result" data-api-id="${a.id}"><img loading="lazy" src="${esc(imageOf(a))}" alt=""><strong>${esc(titleOf(a))}</strong><small>${a.episodes||'?'} episodes · ${a.averageScore?ratingText(a.averageScore/10):'Not rated'}</small></div>`;
 }
 function showPage(page){
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==page));
@@ -279,95 +188,59 @@ function showPage(page){
   if(page==='stats')renderStats();
   window.scrollTo(0,0);
 }
-document.querySelector('.nav').addEventListener('click',e=>{
-  const b=e.target.closest('[data-page]');
-  if(b)showPage(b.dataset.page);
-});
+document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page)});
 document.addEventListener('click',e=>{
-  const go=e.target.closest('[data-go]');
-  if(go)showPage(go.dataset.go);
-  const card=e.target.closest('[data-api-id]');
-  if(card)openApiAnime(Number(card.dataset.apiId));
+  const go=e.target.closest('[data-go]');if(go)showPage(go.dataset.go);
+  const card=e.target.closest('[data-api-id]');if(card)openApiAnime(Number(card.dataset.apiId));
 });
 function renderCollection(){
   const list=document.getElementById('collectionList');
   const entries=collection.filter(a=>currentFilter==='All'||a.status===currentFilter);
-  if(!entries.length){
-    list.innerHTML='<div class="empty">Nothing here yet. Discover an anime and add it to your collection.</div>';
-    return;
-  }
+  if(!entries.length){list.innerHTML='<div class="empty">Nothing here yet. Discover an anime and add it to your collection.</div>';return}
   list.innerHTML=entries.map(a=>{
     const pct=total(a)?Math.min(100,watched(a)/total(a)*100):0;
     const ep=total(a)?`${watched(a)}/${total(a)}`:`${watched(a)} watched`;
     const rating=a.rating==null?'Not rated':ratingText(a.rating);
-    return `<article class="entry">
-      <img src="${esc(a.cover)}" alt="">
-      <div class="entry-info">
-        <strong>${esc(a.title)}</strong>
-        <small>${esc(a.season||'Season 1')} · ${esc(a.status)}</small>
-        <small>${ep} episodes · <span class="rating">${rating}</span>${a.completedCycles>1?` · ${a.completedCycles}×`:''}</small>
-        <div class="progress"><span style="width:${pct}%"></span></div>
-        <div class="actions">
-          <button class="add-episode" data-action="episode" data-id="${esc(a.id)}" ${total(a)&&watched(a)>=total(a)?'disabled':''}>+ Episode</button>
-          <button data-action="edit" data-id="${esc(a.id)}">Edit</button>
-        </div>
-      </div>
-    </article>`;
+    return `<article class="entry"><img src="${esc(a.cover)}" alt=""><div class="entry-info"><strong>${esc(a.title)}</strong><small>${esc(a.season||'Season 1')} · ${esc(a.status)}</small><small>${ep} episodes · ${a.episodeLength?`${a.episodeLength} min/ep`:'Runtime unavailable'} · <span class="rating">${rating}</span>${a.completedCycles>1?` · ${a.completedCycles}×`:''}</small><div class="progress"><span style="width:${pct}%"></span></div><div class="actions"><button class="add-episode" data-action="episode" data-id="${esc(a.id)}" ${total(a)&&watched(a)>=total(a)?'disabled':''}>+ Episode</button>${a.status==='Completed'?'<button data-action="rewatch" data-id="'+esc(a.id)+'">Rewatch</button>':''}<button data-action="edit" data-id="${esc(a.id)}">Edit</button></div></div></article>`;
   }).join('');
 }
 document.getElementById('collectionFilters').addEventListener('click',e=>{
-  const b=e.target.closest('[data-filter]');
-  if(!b)return;
+  const b=e.target.closest('[data-filter]');if(!b)return;
   currentFilter=b.dataset.filter;
   document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));
   renderCollection();
 });
 document.getElementById('collectionList').addEventListener('click',e=>{
-  const b=e.target.closest('[data-action]');
-  if(!b)return;
-  const a=collection.find(x=>String(x.id)===String(b.dataset.id));
-  if(!a)return;
+  const b=e.target.closest('[data-action]');if(!b)return;
+  const a=collection.find(x=>String(x.id)===String(b.dataset.id));if(!a)return;
   if(b.dataset.action==='edit')openEditor(a);
   if(b.dataset.action==='episode')addEpisode(a);
+  if(b.dataset.action==='rewatch')startRewatch(a);
 });
 function addEpisode(a){
   if(total(a)&&watched(a)>=total(a))return;
   a.watchedEpisodes=Math.min(total(a)||Infinity,watched(a)+1);
-  if(a.status==='Planning'||a.status==='Paused')a.status='Watching';
-  if(total(a)&&a.watchedEpisodes>=total(a)){
-    completeEntry(a);
-  }else{
-    save();
-  }
+  if(a.status==='Planning'||a.status==='Paused'||a.status==='Completed')a.status='Watching';
+  if(total(a)&&a.watchedEpisodes>=total(a))completeEntry(a);else save();
+}
+function startRewatch(a){
+  if(a.status!=='Completed')return;
+  if(!confirm('Start rewatching "'+a.title+'"? Your previous completed run and rating will be kept.'))return;
+  a.watchedEpisodes=0;a.status='Watching';save();
 }
 function completeEntry(a){
   const wasCompleted=a.status==='Completed';
-  if(!wasCompleted){
-    a.completedCycles=(Number(a.completedCycles)||0)+1;
-  }
-  a.status='Completed';
-  if(total(a))a.watchedEpisodes=total(a);
+  if(!wasCompleted)a.completedCycles=(Number(a.completedCycles)||0)+1;
+  a.status='Completed';if(total(a))a.watchedEpisodes=total(a);
   save();
-  if(!a.completionPrompted){
-    a.completionPrompted=true;
-    save();
-    openRatingPrompt(a);
-  }
+  if(!a.completionPrompted){a.completionPrompted=true;save();openRatingPrompt(a)}
 }
 function openRatingPrompt(a){
-  openModal(`<div class="eyebrow">Season completed</div>
-    <h2>${esc(a.title)}</h2>
-    <p class="muted small">You've finished ${total(a)||a.watchedEpisodes}/${total(a)||a.watchedEpisodes} episodes. Give this season a rating out of 10.</p>
-    <div class="field"><label>YOUR RATING</label><input id="completionRating" type="number" min="0" max="10" step="0.1" placeholder="e.g. 8.4"></div>
-    <div class="modal-actions">
-      <button class="primary" id="saveCompletionRating">SAVE RATING</button>
-      <button class="secondary" id="skipCompletionRating">NOT NOW</button>
-    </div>`);
+  openModal(`<div class="eyebrow">Season completed</div><h2>${esc(a.title)}</h2><p class="muted small">You've finished ${total(a)||a.watchedEpisodes}/${total(a)||a.watchedEpisodes} episodes. Give this season a rating out of 10.</p><div class="field"><label>YOUR RATING</label><input id="completionRating" type="number" min="0" max="10" step="0.1" placeholder="e.g. 8.4"></div><div class="modal-actions"><button class="primary" id="saveCompletionRating">SAVE RATING</button><button class="secondary" id="skipCompletionRating">NOT NOW</button></div>`);
   document.getElementById('saveCompletionRating').onclick=()=>{
     const n=Number(document.getElementById('completionRating').value);
-    if(!Number.isFinite(n)||n<0||n>10){alert('Enter a rating between 0 and 10.');return}
-    a.rating=Math.round(n*10)/10;
-    closeModal();save();
+    if(document.getElementById('completionRating').value===''||!Number.isFinite(n)||n<0||n>10){alert('Enter a rating between 0 and 10.');return}
+    a.rating=Math.round(n*10)/10;closeModal();save();
   };
   document.getElementById('skipCompletionRating').onclick=()=>{closeModal();save()};
 }
@@ -379,127 +252,61 @@ function openModal(html){
 function closeModal(){document.getElementById('modalRoot').innerHTML=''}
 function openEditor(a=null,apiAnime=null){
   const editing=Boolean(a);
-  const item=a||{
-    anilistId:apiAnime?.id||null,
-    title:apiAnime?titleOf(apiAnime):'',
-    cover:apiAnime?imageOf(apiAnime):'',
-    season:'Season 1',
-    status:'Planning',
-    totalEpisodes:apiAnime?.episodes||0,
-    watchedEpisodes:0,
-    episodeLength:apiAnime?.duration||24,
-    rating:null,
-    completedCycles:0,
-    completionPrompted:false
-  };
-  openModal(`<div class="eyebrow">${editing?'Edit entry':'Add to collection'}</div>
-    <h2>${editing?esc(item.title):'Track an anime'}</h2>
+  const item=a||{anilistId:apiAnime?.id||null,title:apiAnime?titleOf(apiAnime):'',cover:apiAnime?imageOf(apiAnime):'',season:'Season 1',status:'Planning',totalEpisodes:apiAnime?.episodes||0,watchedEpisodes:0,episodeLength:apiAnime?.duration||0,rating:null,completedCycles:0,completionPrompted:false};
+  openModal(`<div class="eyebrow">${editing?'Edit entry':'Add to collection'}</div><h2>${editing?esc(item.title):'Track an anime'}</h2>
     <div class="field"><label>TITLE</label><input id="editTitle" value="${esc(item.title)}"></div>
     <div class="field"><label>SEASON / ENTRY</label><input id="editSeason" value="${esc(item.season||'Season 1')}" placeholder="Season 1"></div>
-    <div class="two-fields">
-      <div class="field"><label>TOTAL EPISODES</label><input id="editTotal" type="number" min="0" step="1" value="${total(item)||''}" placeholder="e.g. 24"></div>
-      <div class="field"><label>WATCHED EPISODES</label><input id="editWatched" type="number" min="0" step="1" value="${watched(item)}"></div>
-    </div>
-    <div class="two-fields">
-      <div class="field"><label>EPISODE LENGTH (MIN)</label><input id="editLength" type="number" min="1" value="${item.episodeLength||24}"></div>
-      <div class="field"><label>YOUR RATING / 10</label><input id="editRating" type="number" min="0" max="10" step="0.1" value="${item.rating??''}" placeholder="e.g. 8.4"></div>
-    </div>
-    <div class="field"><label>STATUS</label>
-      <select id="editStatus">
-        ${['Planning','Watching','Completed','Paused','Dropped'].map(s=>`<option ${item.status===s?'selected':''}>${s}</option>`).join('')}
-      </select>
-    </div>
+    ${editing||!apiAnime?'<div class="two-fields"><div class="field"><label>TOTAL EPISODES</label><input id="editTotal" type="number" min="0" step="1" value="'+(total(item)||'')+'" placeholder="AniList unavailable"></div><div class="field"><label>WATCHED EPISODES</label><input id="editWatched" type="number" min="0" step="1" value="'+watched(item)+'"></div></div><div class="two-fields"><div class="field"><label>EPISODE LENGTH (MIN)</label><input id="editLength" type="number" min="1" value="'+(item.episodeLength||'')+'" placeholder="AniList unavailable"></div><div class="field"><label>YOUR RATING / 10</label><input id="editRating" type="number" min="0" max="10" step="0.1" value="'+(item.rating??'')+'" placeholder="e.g. 8.4"></div></div>':'<div class="field"><label>YOUR RATING / 10 (OPTIONAL)</label><input id="editRating" type="number" min="0" max="10" step="0.1" value="" placeholder="Rate later"></div><p class="muted small">'+(item.totalEpisodes?item.totalEpisodes+' episodes':'Episode count unavailable')+' · '+(item.episodeLength?item.episodeLength+' minutes per episode':'Episode length unavailable')+'. Imported automatically.</p>'}
+    <div class="field"><label>STATUS</label><select id="editStatus">${['Planning','Watching','Completed','Paused','Dropped'].map(s=>`<option ${item.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
     <p class="muted small">Watched episodes cannot exceed the total. Choosing Completed automatically fills the episode count.</p>
-    <div class="modal-actions">
-      <button class="primary" id="saveEntry">SAVE</button>
-      <button class="secondary" id="cancelEntry">CANCEL</button>
-    </div>
+    <div class="modal-actions"><button class="primary" id="saveEntry">SAVE</button><button class="secondary" id="cancelEntry">CANCEL</button></div>
     ${editing?'<div class="delete-area"><button class="secondary danger" id="deleteEntry">DELETE THIS ENTRY</button></div>':''}`);
   const totalInput=document.getElementById('editTotal');
   const watchedInput=document.getElementById('editWatched');
   const statusInput=document.getElementById('editStatus');
   function clampInput(){
-    const t=Math.max(0,Number(totalInput.value)||0);
-    const w=Math.max(0,Number(watchedInput.value)||0);
+    if(!totalInput||!watchedInput)return;
+    const t=Math.max(0,Number(totalInput.value)||0),w=Math.max(0,Number(watchedInput.value)||0);
     if(totalInput.value!==''&&watchedInput.value!=='')watchedInput.value=t?Math.min(w,t):w;
   }
-  totalInput.addEventListener('change',clampInput);
-  statusInput.addEventListener('change',()=>{
-    if(statusInput.value==='Completed'&&totalInput.value){
-      watchedInput.value=totalInput.value;
-    }
-  });
+  if(totalInput)totalInput.addEventListener('change',clampInput);
+  statusInput.addEventListener('change',()=>{if(statusInput.value==='Completed'&&totalInput&&totalInput.value)watchedInput.value=totalInput.value});
   document.getElementById('cancelEntry').onclick=closeModal;
   document.getElementById('saveEntry').onclick=()=>{
-    const name=document.getElementById('editTitle').value.trim();
-    if(!name){alert('Enter a title.');return}
-    const t=Math.max(0,Math.floor(Number(totalInput.value)||0));
-    let w=Math.max(0,Math.floor(Number(watchedInput.value)||0));
+    const name=document.getElementById('editTitle').value.trim();if(!name){alert('Enter a title.');return}
+    const t=totalInput?Math.max(0,Math.floor(Number(totalInput.value)||0)):Math.max(0,Number(item.totalEpisodes)||0);
+    let w=watchedInput?Math.max(0,Math.floor(Number(watchedInput.value)||0)):0;
     const status=statusInput.value;
-    if(status==='Completed'&&t)w=t;
-    else if(t)w=Math.min(w,t);
-    const r=document.getElementById('editRating').value;
-    const rating=r===''?null:Number(r);
+    if(status==='Completed'&&t)w=t;else if(t)w=Math.min(w,t);
+    const r=document.getElementById('editRating').value,rating=r===''?null:Number(r);
     if(rating!==null&&(!Number.isFinite(rating)||rating<0||rating>10)){alert('Rating must be between 0 and 10.');return}
     const wasCompleted=editing&&item.status==='Completed';
-    Object.assign(item,{
-      title:name,
-      season:document.getElementById('editSeason').value.trim()||'Season 1',
-      totalEpisodes:t,
-      watchedEpisodes:w,
-      episodeLength:Math.max(1,Number(document.getElementById('editLength').value)||24),
-      rating:rating===null?null:Math.round(rating*10)/10,
-      status,
-      cover:item.cover||'',
-      anilistId:item.anilistId||null
-    });
-    if(status==='Completed'){
-      if(!wasCompleted)item.completedCycles=(Number(item.completedCycles)||0)+1;
-      item.watchedEpisodes=t||w;
-    }else if(wasCompleted){
-      item.completedCycles=Math.max(0,(Number(item.completedCycles)||1)-1);
-    }
-    if(editing){
-      const idx=collection.findIndex(x=>String(x.id)===String(item.id));
-      if(idx>=0)collection[idx]=item;
-    }else{
-      item.id=item.anilistId||('local-'+Date.now());
-      collection.push(item);
-    }
+    Object.assign(item,{title:name,season:document.getElementById('editSeason').value.trim()||'Season 1',totalEpisodes:t,watchedEpisodes:w,episodeLength:document.getElementById('editLength')?Math.max(0,Number(document.getElementById('editLength').value)||0):Math.max(0,Number(item.episodeLength)||0),rating:rating===null?null:Math.round(rating*10)/10,status,cover:item.cover||'',anilistId:item.anilistId||null});
+    if(status==='Completed'){if(!wasCompleted)item.completedCycles=(Number(item.completedCycles)||0)+1;item.watchedEpisodes=t||w}
+    if(editing){const idx=collection.findIndex(x=>String(x.id)===String(item.id));if(idx>=0)collection[idx]=item}
+    else{item.id=item.anilistId||('local-'+Date.now());collection.push(item)}
     closeModal();save();
-    if(status==='Completed'&&!item.completionPrompted){
-      item.completionPrompted=true;save();openRatingPrompt(item);
-    }
+    if(status==='Completed'&&!item.completionPrompted){item.completionPrompted=true;save();openRatingPrompt(item)}
   };
-  if(editing){
-    document.getElementById('deleteEntry').onclick=()=>{
-      if(!confirm(`Delete "${item.title}" from your collection?`))return;
-      collection=collection.filter(x=>String(x.id)!==String(item.id));
-      closeModal();save();
-    };
-  }
+  if(editing)document.getElementById('deleteEntry').onclick=()=>{
+    if(!confirm(`Delete "${item.title}" from your collection?`))return;
+    collection=collection.filter(x=>String(x.id)!==String(item.id));closeModal();save();
+  };
 }
 document.getElementById('manualAdd').onclick=()=>openEditor();
 async function openApiAnime(id){
   try{
-    const d=await api(`query($id:Int){Media(id:$id,type:ANIME){${mediaFields}}}`,{id});
-    const a=d.Media;
+    const d=await api(`query($id:Int){Media(id:$id,type:ANIME){${mediaFields}}}`,{id}),a=d.Media;
     const existing=collection.find(x=>String(x.anilistId)===String(id));
     if(existing){openEditor(existing);return}
-    openModal(`<div class="eyebrow">Anime details</div>
-      <h2>${esc(titleOf(a))}</h2>
-      <p class="muted small">${a.episodes||'?'} episodes · ${a.duration||'?'} min per episode · ${a.averageScore?ratingText(a.averageScore/10):'No provider rating'}</p>
-      <p class="small">${esc((a.description||'').replace(/<[^>]*>/g,'').slice(0,500))}</p>
-      <div class="modal-actions"><button class="primary" id="trackAnime">ADD TO COLLECTION</button><button class="secondary" id="closeDetails">CLOSE</button></div>`);
+    openModal(`<div class="eyebrow">Anime details</div><h2>${esc(titleOf(a))}</h2><p class="muted small">${a.episodes??'Unknown'} episodes · ${a.duration??'Unknown'} min per episode · ${a.averageScore?ratingText(a.averageScore/10):'No provider rating'}</p><p class="small">${esc((a.description||'').replace(/<[^>]*>/g,'').slice(0,500))}</p><div class="modal-actions"><button class="primary" id="trackAnime">ADD TO COLLECTION</button><button class="secondary" id="closeDetails">CLOSE</button></div>`);
     document.getElementById('closeDetails').onclick=closeModal;
     document.getElementById('trackAnime').onclick=()=>{closeModal();openEditor(null,a)};
   }catch(e){alert('Could not load this anime. Please try again.')}
 }
 async function searchAnime(){
-  const term=document.getElementById('searchInput').value.trim();
-  if(!term)return;
-  const box=document.getElementById('discoverResults');
-  box.innerHTML='<div class="empty">Searching…</div>';
+  const term=document.getElementById('searchInput').value.trim();if(!term)return;
+  const box=document.getElementById('discoverResults');box.innerHTML='<div class="empty">Searching…</div>';
   try{
     const d=await api(`query($search:String){Page(perPage:24){media(type:ANIME,search:$search,sort:SEARCH_MATCH){${mediaFields}}}}`,{search:term});
     box.innerHTML=d.Page.media.map(resultHTML).join('')||'<div class="empty">No results found.</div>';
@@ -515,29 +322,13 @@ function renderStats(){
   const avg=rated.length?rated.reduce((s,a)=>s+a.rating,0)/rated.length:0;
   const statusNames=['Watching','Completed','Planning','Paused','Dropped'];
   const statusBars=statusNames.map(name=>{
-    const n=collection.filter(a=>a.status===name).length;
-    const pct=collection.length?n/collection.length*100:0;
+    const n=collection.filter(a=>a.status===name).length,pct=collection.length?n/collection.length*100:0;
     return `<div class="bar-row"><div class="bar-label"><span>${name}</span><span>${n}</span></div><div class="bar"><span style="width:${pct}%"></span></div></div>`;
   }).join('');
   const top=[...rated].sort((a,b)=>b.rating-a.rating).slice(0,5);
-  document.getElementById('statsContent').innerHTML=`
-    <div class="stats-grid">
-      <div class="stat"><strong>${collection.length}</strong><span>ENTRIES</span></div>
-      <div class="stat"><strong>${done}</strong><span>COMPLETED</span></div>
-      <div class="stat"><strong>${episodes}</strong><span>EPISODES WATCHED</span></div>
-      <div class="stat"><strong>${timeText(mins)}</strong><span>TIME WATCHED</span></div>
-      <div class="stat"><strong>${rated.length?avg.toFixed(1)+'/10':'—'}</strong><span>AVERAGE RATING</span></div>
-      <div class="stat"><strong>${rated.length}</strong><span>RATED SEASONS</span></div>
-    </div>
-    <div class="section-head"><h2>Collection breakdown</h2></div>
-    ${statusBars}
-    <div class="section-head"><h2>Your highest rated</h2></div>
-    ${top.length?top.map(a=>`<div class="bar-row"><div class="bar-label"><span>${esc(a.title)} · ${esc(a.season||'Season 1')}</span><span class="rating">${ratingText(a.rating)}</span></div></div>`).join(''):'<div class="empty">Rate some anime to see your highest rated seasons here.</div>'}
-  `;
+  document.getElementById('statsContent').innerHTML=`<div class="stats-grid"><div class="stat"><strong>${collection.length}</strong><span>ENTRIES</span></div><div class="stat"><strong>${done}</strong><span>COMPLETED</span></div><div class="stat"><strong>${episodes}</strong><span>EPISODES WATCHED</span></div><div class="stat"><strong>${timeText(mins)}</strong><span>TIME WATCHED</span></div><div class="stat"><strong>${rated.length?avg.toFixed(1)+'/10':'—'}</strong><span>AVERAGE RATING</span></div><div class="stat"><strong>${rated.length}</strong><span>RATED SEASONS</span></div></div><div class="section-head"><h2>Collection breakdown</h2></div>${statusBars}<div class="section-head"><h2>Your highest rated</h2></div>${top.length?top.map(a=>`<div class="bar-row"><div class="bar-label"><span>${esc(a.title)} · ${esc(a.season||'Season 1')}</span><span class="rating">${ratingText(a.rating)}</span></div></div>`).join(''):'<div class="empty">Rate some anime to see your highest rated seasons here.</div>'}`;
 }
-loadHome();
-renderCollection();
-renderStats();
+loadHome();renderCollection();renderStats();
 </script>
 </body>
 </html>
