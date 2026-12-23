@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRAME — Anime Archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+  --bg:#101110;
+  --surface:#191b18;
+  --surface2:#22241f;
+  --line:#30322d;
+  --text:#eeeee6;
+  --muted:#92948a;
+  --accent:#c5d69a;
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans)}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#101110ed;z-index:10;backdrop-filter:blur(15px)}
+.brand{font-size:23px;font-weight:800;letter-spacing:3px}
+.brand span{color:var(--accent)}
+.topright{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.layout{max-width:1350px;margin:auto;padding:0 5%}
+.nav{display:flex;gap:27px;overflow-x:auto;border-bottom:1px solid var(--line);padding:17px 0}
+.nav button{border:0;background:none;color:var(--muted);font-size:12px;white-space:nowrap;padding:4px 0}
+.nav button.active{color:var(--accent);border-bottom:1px solid var(--accent)}
+section{padding:28px 0 70px}
+.hidden{display:none!important}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(35px,6vw,66px);line-height:1.08;margin:12px 0}
+h2{font-family:var(--serif);font-weight:500;font-size:27px;margin:0}
+.sub{color:var(--muted);font-size:12px;line-height:1.7}
+.hero{height:390px;border-radius:4px;overflow:hidden;position:relative;background:linear-gradient(90deg,#111 0%,#111b 45%,transparent 100%),linear-gradient(0deg,#1119,transparent),url('https://s4.anilist.co/file/anilistcdn/media/anime/banner/1535-7W6H0pXk7m8E.jpg') center/cover}
+.hero-content{position:absolute;left:6%;bottom:12%;max-width:430px}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:10px 0}
+.hero p{font-size:12px;line-height:1.8;color:#d0d0c8;max-width:350px}
+.hero button,.solid{border:0;background:var(--accent);color:#151710;padding:12px 19px;font-size:11px;font-weight:700;letter-spacing:1px;margin-top:12px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:42px 0 17px}
+.sectionhead .sub{margin:0}
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:145px;gap:14px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.poster{aspect-ratio:2/3;background:var(--surface2);overflow:hidden;position:relative;border-radius:3px}
+.poster img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.poster:hover img{transform:scale(1.05)}
+.poster:after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#0009);pointer-events:none}
+.showtitle{font-size:12px;font-weight:600;margin-top:9px;line-height:1.5}
+.showmeta{font-size:10px;color:var(--muted);margin-top:4px}
+.card{min-width:0}
+.feature-row{display:grid;grid-template-columns:1.4fr 1fr;gap:35px;margin-top:35px}
+.feature-box{background:var(--surface);padding:25px;border:1px solid var(--line)}
+.feature-box h2{margin-bottom:12px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stat{border-top:1px solid var(--line);padding-top:13px}
+.stat strong{font-family:var(--serif);font-size:29px;display:block}
+.stat span{font-size:9px;letter-spacing:1px;color:var(--muted)}
+.librarygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px}
+.libraryitem{display:flex;gap:13px;background:var(--surface);padding:11px;min-width:0;border:1px solid var(--line)}
+.libraryitem img{width:67px;height:96px;object-fit:cover}
+.libraryinfo{min-width:0;flex:1}
+.libraryinfo strong{font-size:13px;display:block;margin:5px 0}
+.libraryinfo small{color:var(--muted);font-size:10px;display:block;margin:7px 0}
+.mini-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mini-actions button{background:var(--surface2);border:1px solid var(--line);color:var(--text);font-size:10px;padding:7px 9px}
+.searchbar{display:flex;gap:10px;margin:25px 0}
+.searchbar input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);padding:14px;color:white;outline:none}
+.searchbar button{background:var(--accent);border:0;padding:0 18px;font-size:11px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.result{cursor:pointer}
+.result img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.result strong{display:block;font-size:12px;margin-top:8px}
+.result small{color:var(--muted);font-size:10px}
+.filters{display:flex;gap:8px;overflow-x:auto;margin-top:20px}
+.filters button{background:var(--surface);color:var(--muted);border:1px solid var(--line);padding:9px 12px;font-size:10px;white-space:nowrap}
+.filters button.active{color:var(--accent);border-color:var(--accent)}
+.chart{height:180px;display:flex;align-items:end;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.barwrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}
+.bar{width:100%;max-width:34px;background:var(--accent);opacity:.8;min-height:2px}
+.barwrap small{font-size:9px;color:var(--muted)}
+.empty{padding:45px 15px;text-align:center;border:1px dashed var(--line);color:var(--muted);font-size:12px;grid-column:1/-1}
+.modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modalbox{background:#1b1d19;border:1px solid var(--line);padding:25px;width:100%;max-width:400px}
+.modalbox h2{margin-bottom:18px}
+.modalbox label{font-size:10px;color:var(--muted);display:block;margin:12px 0 5px}
+.modalbox input,.modalbox select{width:100%;background:#111;border:1px solid var(--line);padding:11px;color:white}
+.modalactions{display:flex;gap:9px;margin-top:20px}
+.modalactions button{flex:1;padding:11px}
+.secondary{background:var(--surface2);color:white;border:1px solid var(--line)}
+@media(max-width:650px){
+ .topbar{height:60px;padding:0 20px}
+ .layout{padding:0 20px}
+ .hero{height:350px}
+ .feature-row{grid-template-columns:1fr}
+ .librarygrid{grid-template-columns:1fr}
+ .results{grid-template-columns:repeat(2,1fr)}
+ .shelf{grid-auto-columns:125px}
+ .topright{font-size:9px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="brand">FRAME<span>.</span></div>
+<div class="topright">YOUR ANIME ARCHIVE</div>
+</header>
+
+<div class="layout">
+<nav class="nav">
+<button class="active" data-page="home">HOME</button>
+<button data-page="library">MY COLLECTION</button>
+<button data-page="discover">DISCOVER</button>
+<button data-page="statistics">STATISTICS</button>
+</nav>
+
+<section id="home">
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">YOUR PERSONAL ARCHIVE</div>
+<h1>Stories worth<br>remembering.</h1>
+<p>A place for everything you've watched, everything you're watching, and everything still waiting to be discovered.</p>
+<button onclick="page('discover')">EXPLORE ANIME ↗</button>
+</div>
+</div>
+
+<div class="sectionhead">
+<div><div class="eyebrow">THE COLLECTION</div><h2>Continue your journey</h2></div>
+<span class="sub" id="homeCount">0 TITLES</span>
+</div>
+<div class="shelf" id="homeShelf"></div>
+
+<div class="sectionhead">
+<div><div class="eyebrow">FIND SOMETHING NEW</div><h2>Trending now</h2></div>
+</div>
+<div class="shelf" id="trending"><div class="sub">Loading anime...</div></div>
+
+<div class="feature-row">
+<div class="feature-box">
+<div class="eyebrow">YOUR WATCHING HISTORY</div>
+<h2>A little perspective.</h2>
+<p class="sub">Every episode adds to your story. Your personal statistics will grow as you track your collection.</p>
+<div class="statrow">
+<div class="stat"><strong id="homeEps">0</strong><span>EPISODES</span></div>
+<div class="stat"><strong id="homeHours">0h</strong><span>HOURS</span></div>
+<div class="stat"><strong id="homeShows">0</strong><span>TITLES</span></div>
+</div>
+</div>
+<div class="feature-box">
+<div class="eyebrow">A NOTE TO YOURSELF</div>
+<h2>What's next?</h2>
+<p class="sub">Your watchlist is a collection of stories you haven't experienced yet.</p>
+<button class="solid" onclick="page('library')">VIEW WATCHLIST ↗</button>
+</div>
+</div>
+</section>
+
+<section id="library" class="hidden">
+<div class="eyebrow">YOUR PERSONAL ARCHIVE</div>
+<h1>My collection.</h1>
+<p class="sub">Every season. Every rating. Every episode.</p>
+<button class="solid" onclick="openAdd()">+ ADD TO COLLECTION</button>
+<div class="filters" id="filters">
+<button class="active" data-filter="All">ALL</button>
+<button data-filter="Watching">WATCHING</button>
+<button data-filter="Completed">COMPLETED</button>
+<button data-filter="Plan to Watch">PLAN TO WATCH</button>
+<button data-filter="On Hold">ON HOLD</button>
+</div>
+<div class="librarygrid" id="libraryGrid"></div>
+</section>
+
+<section id="discover" class="hidden">
+<div class="eyebrow">THE WORLD OF ANIME</div>
+<h1>Find your next story.</h1>
+<p class="sub">Search the anime catalogue and add shows to your collection.</p>
+<div class="searchbar">
+<input id="searchInput" placeholder="Search anime titles...">
+<button onclick="searchAnime()">SEARCH</button>
+</div>
+<div class="eyebrow" id="resultLabel">TRENDING ANIME</div>
+<div class="results" id="results"></div>
+</section>
+
+<section id="statistics" class="hidden">
+<div class="eyebrow">THE NUMBERS BEHIND YOUR JOURNEY</div>
+<h1>Your viewing history.</h1>
+<p class="sub">Your personal viewing statistics, built from your collection.</p>
+<div class="statrow" style="margin:30px 0">
+<div class="stat"><strong id="statShows">0</strong><span>TITLES</span></div>
+<div class="stat"><strong id="statEps">0</strong><span>EPISODES</span></div>
+<div class="stat"><strong id="statHours">0h</strong><span>TIME WATCHED</span></div>
+</div>
+<div class="feature-box">
+<div class="eyebrow">YOUR COLLECTION</div>
+<h2>Viewing status</h2>
+<div id="statusStats"></div>
+</div>
+<div class="feature-box" style="margin-top:15px">
+<div class="eyebrow">YOUR TASTE</div>
+<h2>Ratings overview</h2>
+<div id="ratingStats" class="sub" style="margin-top:15px"></div>
+</div>
+</section>
+</div>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<div class="eyebrow">ADD TO YOUR ARCHIVE</div>
+<h2 id="modalTitle">Add anime</h2>
+<label>Title</label><input id="mTitle">
+<label>Season / entry</label><input id="mSeason" value="Season 1">
+<label>Episodes watched</label><input id="mEpisodes" type="number" min="0" value="0">
+<label>Episode length (minutes)</label><input id="mLength" type="number" value="24">
+<label>Status</label>
+<select id="mStatus">
+<option>Watching</option><option>Completed</option><option>Plan to Watch</option><option>On Hold</option>
+</select>
+<label>Your rating (0–10)</label><input id="mRating" type="number" min="0" max="10" step=".1" placeholder="Not rated">
+<div class="modalactions">
+<button class="secondary" onclick="closeModal()">CANCEL</button>
+<button class="solid" onclick="saveAnime()">SAVE ENTRY</button>
+</div>
+</div>
+</div>
+
+<script>
+const API='https://graphql.anilist.co';
+let collection=JSON.parse(localStorage.getItem('frameCollection')||'[]');
+let currentFilter='All',editing=null;
+
+function page(name){
+document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));
+document.getElementById(name).classList.remove('hidden');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+render();
+window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+currentFilter=b.dataset.filter;
+document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));
+render();
+});
+
+function persist(){localStorage.setItem('frameCollection',JSON.stringify(collection));render()}
+function openAdd(data=null){
+editing=data?.id||null;
+document.getElementById('modalTitle').textContent=data?'Edit entry':'Add anime';
+document.getElementById('mTitle').value=data?.title||'';
+document.getElementById('mSeason').value=data?.season||'Season 1';
+document.getElementById('mEpisodes').value=data?.episodes||0;
+document.getElementById('mLength').value=data?.length||24;
+document.getElementById('mStatus').value=data?.status||'Watching';
+document.getElementById('mRating').value=data?.rating??'';
+document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function saveAnime(){
+let title=document.getElementById('mTitle').value.trim();
+if(!title)return alert('Enter a title');
+let old=collection.find(x=>x.id===editing);
+let item={
+id:editing||Date.now(),title,
+season:document.getElementById('mSeason').value,
+episodes:Math.max(0,+document.getElementById('mEpisodes').value||0),
+length:Math.max(1,+document.getElementById('mLength').value||24),
+status:document.getElementById('mStatus').value,
+rating:document.getElementById('mRating').value===''?null:+document.getElementById('mRating').value,
+image:old?.image||'',
+animeId:old?.animeId||null
+};
+if(editing)collection=collection.map(x=>x.id===editing?item:x);
+else collection.push(item);
+closeModal();persist();
+}
+function addFromApi(a){
+let found=collection.find(x=>x.animeId===a.id);
+if(found){alert('Already in your collection');return}
+editing=null;
+document.getElementById('mTitle').value=a.title.english||a.title.romaji;
+document.getElementById('mSeason').value='Season 1';
+document.getElementById('mEpisodes').value=0;
+document.getElementById('mLength').value=24;
+document.getElementById('mStatus').value='Plan to Watch';
+document.getElementById('mRating').value='';
+document.getElementById('modalTitle').textContent='Add anime';
+document.getElementById('modal').classList.add('open');
+let btn=document.querySelector('#modal .solid');
+btn.onclick=()=>{
+let title=document.getElementById('mTitle').value.trim();
+if(!title)return alert('Enter a title');
+collection.push({
+id:Date.now(),animeId:a.id,title,
+season:document.getElementById('mSeason').value,
+episodes:+document.getElementById('mEpisodes').value||0,
+length:+document.getElementById('mLength').value||24,
+status:document.getElementById('mStatus').value,
+rating:document.getElementById('mRating').value===''?null:+document.getElementById('mRating').value,
+image:a.coverImage.large
+});
+btn.onclick=saveAnime;closeModal();persist();
+};
+}
+function removeItem(id){if(confirm('Remove this entry?')){collection=collection.filter(x=>x.id!==id);persist()}}
+function updateEpisode(id){
+let a=collection.find(x=>x.id===id);
+a.episodes++;
+if(a.status==='Plan to Watch')a.status='Watching';
+persist();
+}
+function posterCard(a){
+return `<div class="card"><div class="poster"><img src="${a.image||''}" onerror="this.style.display='none'"></div><div class="showtitle">${esc(a.title)}</div><div class="showmeta">${esc(a.season||'Season 1')} · ${a.episodes} eps</div></div>`;
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+let eps=collection.reduce((n,a)=>n+a.episodes,0);
+let hours=collection.reduce((n,a)=>n+a.episodes*a.length/60,0);
+let titles=collection.length;
+document.getElementById('homeCount').textContent=titles+' TITLES';
+document.getElementById('homeEps').textContent=eps;
+document.getElementById('homeHours').textContent=hours.toFixed(1)+'h';
+document.getElementById('homeShows').textContent=titles;
+document.getElementById('statShows').textContent=titles;
+document.getElementById('statEps').textContent=eps;
+document.getElementById('statHours').textContent=hours.toFixed(1)+'h';
+document.getElementById('homeShelf').innerHTML=collection.length?collection.slice().reverse().map(posterCard).join(''):'<div class="empty">Your collection will live here. Start by discovering something new.</div>';
+let items=currentFilter==='All'?collection:collection.filter(a=>a.status===currentFilter);
+document.getElementById('libraryGrid').innerHTML=items.length?items.slice().reverse().map(a=>`
+<div class="libraryitem">
+<img src="${a.image||''}" onerror="this.style.background='#292b25';this.style.visibility='hidden'">
+<div class="libraryinfo">
+<strong>${esc(a.title)}</strong>
+<small>${esc(a.season)} · ${a.status}</small>
+<small>${a.episodes} episodes · ${a.rating===null?'Unrated':a.rating+'/10'}</small>
+<div class="mini-actions">
+<button onclick="updateEpisode(${a.id})">+ EPISODE</button>
+<button onclick="openAdd(collection.find(x=>x.id===${a.id}))">EDIT</button>
+<button onclick="removeItem(${a.id})">DELETE</button>
+</div></div></div>`).join(''):'<div class="empty">Nothing here yet.</div>';
+let statuses=['Watching','Completed','Plan to Watch','On Hold'];
+document.getElementById('statusStats').innerHTML=statuses.map(s=>{
+let n=collection.filter(a=>a.status===s).length;
+return `<p class="sub" style="margin:17px 0">${s}<span style="float:right;color:var(--text)">${n}</span></p><div style="height:3px;background:#30322d"><div style="height:3px;width:${titles?n/titles*100:0}%;background:var(--accent)"></div></div>`;
+}).join('');
+let rated=collection.filter(a=>a.rating!==null);
+document.getElementById('ratingStats').textContent=rated.length?'Average rating: '+(rated.reduce((n,a)=>n+a.rating,0)/rated.length).toFixed(1)+'/10 across '+rated.length+' rated entries.':'Your rating statistics will appear here once you rate some anime.';
+}
+async function api(query,variables={}){
+let r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query,variables})});
+if(!r.ok)throw Error('API request failed');
+return (await r.json()).data;
+}
+const fields='id title { romaji english } coverImage { large } episodes averageScore';
+async function loadTrending(){
+try{
+let d=await api(`query { Page(page:1,perPage:12){ media(type:ANIME,sort:TRENDING_DESC,isAdult:false){${fields}}}}`);
+let list=d.Page.media;
+document.getElementById('trending').innerHTML=list.map(a=>`
+<div class="card" onclick='addFromApi(${JSON.stringify(a).replace(/'/g,"&#39;")})'>
+<div class="poster"><img src="${a.coverImage.large}"></div>
+<div class="showtitle">${esc(a.title.english||a.title.romaji)}</div>
+<div class="showmeta">${a.averageScore||'—'} SCORE</div>
+</div>`).join('');
+document.getElementById('results').innerHTML=list.slice(0,6).map(resultCard).join('');
+}catch(e){document.getElementById('trending').innerHTML='<div class="sub">Anime catalogue unavailable. Try again later.</div>'}
+}
+function resultCard(a){return `<div class="result" onclick='addFromApi(${JSON.stringify(a).replace(/'/g,"&#39;")})'><img src="${a.coverImage.large}"><strong>${esc(a.title.english||a.title.romaji)}</strong><small>${a.episodes||'?'} episodes · ${a.averageScore||'—'} score</small></div>`}
+async function searchAnime(){
+let q=document.getElementById('searchInput').value.trim();
+if(!q)return;
+document.getElementById('resultLabel').textContent='SEARCH RESULTS';
+document.getElementById('results').innerHTML='<div class="empty">Searching catalogue...</div>';
+try{
+let d=await api(`query($search:String){Page(page:1,perPage:24){media(type:ANIME,search:$search,isAdult:false,sort:SEARCH_MATCH){${fields}}}}`,{search:q});
+document.getElementById('results').innerHTML=d.Page.media.length?d.Page.media.map(resultCard).join(''):'<div class="empty">No results found.</div>';
+}catch(e){document.getElementById('results').innerHTML='<div class="empty">Search failed. Try again.</div>'}
+}
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchAnime()});
+render();loadTrending();
+</script>
+</body>
+</html>
