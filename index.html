@@ -60,6 +60,23 @@ input,select{background:var(--panel);color:var(--text);border:1px solid var(--li
 .stat strong{font:30px var(--serif);display:block}.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}
 .bar-row{margin:14px 0}.bar-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}
 .bar{height:5px;background:var(--line)}.bar span{display:block;height:100%;background:var(--accent)}
+.stats-section{margin:34px 0 0}.stats-section>p{font-size:11px;color:var(--muted);line-height:1.7}
+.chart-card{background:var(--panel);border:1px solid var(--line);padding:17px;margin:14px 0}
+.chart-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.chart-title strong{font-size:12px;font-weight:600}.chart-title span{font-size:10px;color:var(--muted)}
+.activity-chart{height:150px;display:flex;align-items:end;gap:7px;border-bottom:1px solid var(--line)}
+.activity-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
+.activity-value{font-size:9px;color:var(--muted);height:12px}
+.activity-bar{width:100%;max-width:34px;min-height:2px;background:#657451;border-radius:2px 2px 0 0}
+.activity-label{font-size:9px;color:var(--muted);white-space:nowrap}
+.genre-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.genre-item{min-width:0}.genre-top{display:flex;justify-content:space-between;gap:8px;font-size:10px;margin-bottom:6px}
+.genre-top span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rating-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;height:125px}
+.rating-col{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}
+.rating-col .activity-bar{max-width:30px}.rating-col small{font-size:9px;color:var(--muted)}.rating-col strong{font-size:9px;font-weight:500}
+.stats-note{padding:12px 14px;border-left:2px solid #657451;background:#191b18;color:var(--muted);font-size:10px;line-height:1.7;margin-top:12px}
+@media(max-width:600px){.genre-list{grid-template-columns:1fr}.chart-card{padding:13px}.activity-chart{gap:4px}.activity-label{font-size:8px}}
 .empty{padding:35px 15px;text-align:center;color:var(--muted);background:var(--panel);font-size:12px}
 .modal-backdrop{position:fixed;inset:0;background:#000b;z-index:50;display:flex;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
 .modal{width:min(480px,100%);max-height:92vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);padding:23px}
@@ -159,7 +176,9 @@ function normalise(a){
     rating:Number.isFinite(rating)?Math.max(0,Math.min(10,rating)):null,
     status,
     completedCycles:Math.max(0,Number(a.completedCycles??(status==='Completed'?1:0))||0),
-    completionPrompted:Boolean(a.completionPrompted)
+    completionPrompted:Boolean(a.completionPrompted),
+    genres:Array.isArray(a.genres)?a.genres:[],
+    watchHistory:Array.isArray(a.watchHistory)?a.watchHistory.filter(x=>x&&x.date&&Number(x.episodes)>0):[]
   };
 }
 
@@ -319,6 +338,7 @@ document.getElementById('collectionList').addEventListener('click',e=>{
 function addEpisode(a){
   if(total(a)&&watched(a)>=total(a))return;
   a.watchedEpisodes=Math.min(total(a)||Infinity,watched(a)+1);
+  recordWatch(a,1);
   if(total(a)&&a.watchedEpisodes>=total(a)){
     completeEntry(a);
     return;
@@ -409,7 +429,9 @@ function openEditor(a=null,apiAnime=null){
     episodeLength:apiAnime?.duration||0,
     rating:null,
     completedCycles:0,
-    completionPrompted:false
+    completionPrompted:false,
+    genres:apiAnime?.genres||[],
+    watchHistory:[]
   };
 
   openModal(`<div class="eyebrow">${editing?'Edit entry':'Add to collection'}</div>
@@ -570,6 +592,7 @@ function openEditor(a=null,apiAnime=null){
     }
 
     const wasCompleted=editing&&item.status==='Completed';
+    const previousWatched=editing?watched(item):0;
 
     Object.assign(item,{
       title:name,
@@ -582,8 +605,12 @@ function openEditor(a=null,apiAnime=null){
       rating:rating===null?null:Math.round(rating*10)/10,
       status,
       cover:item.cover||'',
-      anilistId:item.anilistId||null
+      anilistId:item.anilistId||null,
+      genres:Array.isArray(item.genres)?item.genres:(apiAnime?.genres||[]),
+      watchHistory:Array.isArray(item.watchHistory)?item.watchHistory:[]
     });
+
+    if(editing&&w>previousWatched)recordWatch(item,w-previousWatched);
 
     if(status==='Completed'){
       if(!wasCompleted){
@@ -675,6 +702,36 @@ document.getElementById('searchInput').addEventListener('keydown',e=>{
   if(e.key==='Enter')searchAnime();
 });
 
+function recordWatch(a,count){
+  const n=Math.max(0,Math.floor(Number(count)||0));
+  if(!n)return;
+  if(!Array.isArray(a.watchHistory))a.watchHistory=[];
+  a.watchHistory.push({date:new Date().toISOString(),episodes:n});
+}
+
+function weekStart(d){
+  const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  x.setDate(x.getDate()-((x.getDay()+6)%7));
+  return x;
+}
+
+function chartBars(items,maxValue){
+  const max=Math.max(1,maxValue||0);
+  return items.map(x=>{
+    const h=x.value?Math.max(3,x.value/max*100):2;
+    return '<div class="activity-col" title="'+esc(x.title)+': '+x.value+'"><div class="activity-value">'+(x.value||'')+'</div><div class="activity-bar" style="height:'+h+'%"></div><div class="activity-label">'+esc(x.label)+'</div></div>';
+  }).join('');
+}
+
+function getActivity(){
+  const events=[];
+  collection.forEach(a=>(a.watchHistory||[]).forEach(h=>{
+    const d=new Date(h.date),n=Math.max(0,Number(h.episodes)||0);
+    if(!Number.isNaN(d.getTime())&&n)events.push({date:d,episodes:n,minutes:n*(Number(a.episodeLength)||0)});
+  }));
+  return events;
+}
+
 function renderStats(){
   const done=collection.filter(a=>a.status==='Completed').length;
   const episodes=collection.reduce((s,a)=>s+watched(a),0);
@@ -693,6 +750,52 @@ function renderStats(){
   }).join('');
 
   const top=[...rated].sort((a,b)=>b.rating-a.rating).slice(0,5);
+  const activity=getActivity(),now=new Date(),weekBase=weekStart(now);
+
+  const weeks=Array.from({length:12},(_,i)=>{
+    const start=new Date(weekBase);
+    start.setDate(start.getDate()-(11-i)*7);
+    const end=new Date(start);
+    end.setDate(end.getDate()+7);
+    const value=activity.filter(x=>x.date>=start&&x.date<end).reduce((s,x)=>s+x.episodes,0);
+    return {
+      value,
+      label:start.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),
+      title:'Week commencing '+start.toLocaleDateString('en-GB')
+    };
+  });
+
+  const months=Array.from({length:12},(_,i)=>{
+    const start=new Date(now.getFullYear(),now.getMonth()-(11-i),1);
+    const end=new Date(now.getFullYear(),now.getMonth()-(10-i),1);
+    const value=activity.filter(x=>x.date>=start&&x.date<end).reduce((s,x)=>s+x.episodes,0);
+    return {
+      value,
+      label:start.toLocaleDateString('en-GB',{month:'short'}),
+      title:start.toLocaleDateString('en-GB',{month:'long',year:'numeric'})
+    };
+  });
+
+  const thisWeekEnd=new Date(weekBase);
+  thisWeekEnd.setDate(thisWeekEnd.getDate()+7);
+  const weeklyMinutes=activity.filter(x=>x.date>=weekBase&&x.date<thisWeekEnd).reduce((s,x)=>s+x.minutes,0);
+
+  const genreCounts={};
+  collection.forEach(a=>(a.genres||[]).forEach(g=>genreCounts[g]=(genreCounts[g]||0)+1));
+  const genres=Object.entries(genreCounts).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const maxGenre=Math.max(1,...genres.map(x=>x[1]));
+
+  const ratingRanges=[
+    {label:'0–2',min:0,max:2},
+    {label:'2–4',min:2,max:4},
+    {label:'4–6',min:4,max:6},
+    {label:'6–8',min:6,max:8},
+    {label:'8–10',min:8,max:10.01}
+  ].map(x=>({...x,value:rated.filter(a=>a.rating>=x.min&&a.rating<x.max).length}));
+
+  const maxRatingCount=Math.max(1,...ratingRanges.map(x=>x.value));
+  const trackedEpisodes=activity.reduce((s,x)=>s+x.episodes,0);
+  const trackedMinutes=activity.reduce((s,x)=>s+x.minutes,0);
 
   document.getElementById('statsContent').innerHTML=`
     <div class="stats-grid">
@@ -703,8 +806,50 @@ function renderStats(){
       <div class="stat"><strong>${rated.length?avg.toFixed(1)+'/10':'—'}</strong><span>AVERAGE RATING</span></div>
       <div class="stat"><strong>${rated.length}</strong><span>RATED SEASONS</span></div>
     </div>
-    <div class="section-head"><h2>Collection breakdown</h2></div>
-    ${statusBars}
+
+    <div class="stats-section">
+      <div class="section-head"><h2>Viewing activity</h2></div>
+      <p>Episodes logged from your collection as you watch.</p>
+
+      <div class="chart-card">
+        <div class="chart-title"><strong>Episodes per week</strong><span>Last 12 weeks</span></div>
+        <div class="activity-chart">${chartBars(weeks,Math.max(1,...weeks.map(x=>x.value)))}</div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title"><strong>Episodes per month</strong><span>Last 12 months</span></div>
+        <div class="activity-chart">${chartBars(months,Math.max(1,...months.map(x=>x.value)))}</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat"><strong>${trackedEpisodes}</strong><span>LOGGED EPISODES</span></div>
+        <div class="stat"><strong>${timeText(trackedMinutes)}</strong><span>LOGGED WATCH TIME</span></div>
+        <div class="stat"><strong>${timeText(weeklyMinutes)}</strong><span>THIS WEEK</span></div>
+        <div class="stat"><strong>${trackedEpisodes?Math.round(trackedEpisodes/Math.max(1,collection.length)):0}</strong><span>AVG LOGGED / ENTRY</span></div>
+      </div>
+
+      <div class="stats-note">Activity tracking starts when you add episodes using + Episode or increase your watched count in Edit. Older episode totals remain included in your overall stats, but aren’t assigned to dates.</div>
+    </div>
+
+    <div class="stats-section">
+      <div class="section-head"><h2>Genres watched</h2></div>
+      ${genres.length?'<div class="chart-card"><div class="genre-list">'+genres.map(([name,n])=>'<div class="genre-item"><div class="genre-top"><span>'+esc(name)+'</span><span>'+n+'</span></div><div class="bar"><span style="width:'+(n/maxGenre*100)+'%"></span></div></div>').join('')+'</div></div>':'<div class="empty">Genre data will appear for anime added from the catalogue.</div>'}
+    </div>
+
+    <div class="stats-section">
+      <div class="section-head"><h2>Rating distribution</h2></div>
+      <div class="chart-card">
+        <div class="rating-bars">
+          ${ratingRanges.map(x=>'<div class="rating-col"><strong>'+(x.value||'')+'</strong><div class="activity-bar" style="height:'+(x.value?Math.max(3,x.value/maxRatingCount*75):2)+'%"></div><small>'+x.label+'</small></div>').join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-section">
+      <div class="section-head"><h2>Collection breakdown</h2></div>
+      ${statusBars}
+    </div>
+
     <div class="section-head"><h2>Your highest rated</h2></div>
     ${top.length?top.map(a=>`
       <div class="bar-row">
@@ -716,9 +861,35 @@ function renderStats(){
   `;
 }
 
+async function enrichGenres(){
+  const missing=collection.filter(a=>a.anilistId&&(!Array.isArray(a.genres)||!a.genres.length));
+  const ids=[...new Set(missing.map(a=>Number(a.anilistId)).filter(Number.isFinite))].slice(0,50);
+  if(!ids.length)return;
+
+  try{
+    const d=await api('query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){id genres}}}',{ids});
+    const map=new Map(d.Page.media.map(x=>[String(x.id),x.genres||[]]));
+    let changed=false;
+
+    collection.forEach(a=>{
+      const g=map.get(String(a.anilistId));
+      if(g&&g.length){
+        a.genres=g;
+        changed=true;
+      }
+    });
+
+    if(changed){
+      localStorage.setItem(KEY,JSON.stringify(collection));
+      renderStats();
+    }
+  }catch(e){}
+}
+
 loadHome();
 renderCollection();
 renderStats();
+enrichGenres();
 </script>
 </body>
 </html>
