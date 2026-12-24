@@ -12,29 +12,28 @@ const cache = new Map();
 const CACHE_TTL = 1000 * 60 * 60 * 6;
 
 async function tmdb(path) {
-  if (!TMDB_KEY) throw new Error('TMDB_API_KEY is not configured');
+  if (!TMDB_KEY) {
+    throw new Error('TMDB_API_KEY is not configured in Render');
+  }
 
   const cached = cache.get(path);
   if (cached && Date.now() - cached.time < CACHE_TTL) {
     return cached.data;
   }
 
-  const response = await fetch(
-    `https://api.themoviedb.org/3${path}`,
-    {
-      headers: {
-        Authorization: `Bearer ${TMDB_KEY}`,
-        Accept: 'application/json'
-      }
-    }
-  );
+  const url = new URL(`https://api.themoviedb.org/3${path}`);
+  url.searchParams.set('api_key', TMDB_KEY);
+
+  const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(`TMDB returned ${response.status}`);
+    const error = await response.text();
+    throw new Error(`TMDB returned ${response.status}: ${error}`);
   }
 
   const data = await response.json();
   cache.set(path, { time: Date.now(), data });
+
   return data;
 }
 
@@ -57,6 +56,7 @@ app.get('/api/search', async (req, res) => {
 
     res.json(data);
   } catch (error) {
+    console.error('Search error:', error.message);
     res.status(500).json({ error: error.message });
   }
 });
@@ -73,6 +73,7 @@ app.get('/api/details', async (req, res) => {
     const data = await tmdb(`/${type}/${id}`);
     res.json(data);
   } catch (error) {
+    console.error('Details error:', error.message);
     res.status(500).json({ error: error.message });
   }
 });
@@ -88,6 +89,7 @@ app.get('/api/trending', async (req, res) => {
     const data = await tmdb(`/trending/${type}/week`);
     res.json(data);
   } catch (error) {
+    console.error('Trending error:', error.message);
     res.status(500).json({ error: error.message });
   }
 });
